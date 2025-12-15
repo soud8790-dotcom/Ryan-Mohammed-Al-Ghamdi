@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>الاتصال</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <button id="theme-toggle">تبديل الثيم</button>
+    <nav>
+        <a href="index.html">الرئيسية</a>
+        <a href="basics.html">أساسيات أمن الشبكات</a>
+        <a href="tips.html">نصائح الأمان</a>
+        <a href="mistakes.html">الأخطاء الشائعة</a>
+        <a href="quiz.html">الاختبار التفاعلي</a>
+        <a href="video.html">شرح مقطع فيديو</a>
+        <a href="student.html">معلومات الطالب</a>
+    </nav>
+
+    <main class="container">
+        <h1>اتصل بنا</h1>
+        <form id="contact-form">
+            <label>الاسم:<br><input type="text" name="name" required></label><br><br>
+            <label>البريد الإلكتروني:<br><input type="email" name="email" required></label><br><br>
+            <label>الرسالة:<br><textarea name="message" rows="6" required></textarea></label><br><br>
+            <button type="submit">إرسال</button>
+        </form>
+        <div id="contact-result" style="margin-top:12px;"></div>
+    </main>
+
+    <script>
+    document.getElementById('contact-form').addEventListener('submit', function(e){
+        e.preventDefault();
+        document.getElementById('contact-result').textContent = 'شكراً، تم تلقي رسالتك (إرسال تجريبي محلي).';
+        this.reset();
+    });
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>

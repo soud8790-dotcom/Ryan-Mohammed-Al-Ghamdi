@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>الاختبار التفاعلي</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <button id="theme-toggle">تبديل الثيم</button>
+    <nav>
+        <a href="index.html">الرئيسية</a>
+        <a href="basics.html">أساسيات أمن الشبكات</a>
+        <a href="tips.html">نصائح الأمان</a>
+        <a href="mistakes.html">الأخطاء الشائعة</a>
+        <a href="quiz.html">الاختبار التفاعلي</a>
+        <a href="video.html">شرح مقطع فيديو</a>
+        <a href="student.html">معلومات الطالب</a>
+    </nav>
+
+    <main class="container">
+        <h1>اختبار سريع</h1>
+        <form id="quiz-form">
+            <fieldset>
+                <legend>1) ما هي فائدة الجدار الناري؟</legend>
+                <label><input type="radio" name="q1" value="a"> تسريع الشبكة</label><br>
+                <label><input type="radio" name="q1" value="b"> منع الوصول غير المصرح به</label><br>
+                <label><input type="radio" name="q1" value="c"> تخزين الملفات</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>2) أي مما يلي يساعد في حماية الحسابات؟</legend>
+                <label><input type="radio" name="q2" value="a"> كلمات مرور قصيرة</label><br>
+                <label><input type="radio" name="q2" value="b"> مشاركة كلمة المرور</label><br>
+                <label><input type="radio" name="q2" value="c"> المصادقة ذات العاملين</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>3) التشفير يُستخدم لـ:</legend>
+                <label><input type="radio" name="q3" value="a"> جعل البيانات مقروءة للجميع</label><br>
+                <label><input type="radio" name="q3" value="b"> تحويل البيانات لشكل غير مقروء بدون مفتاح</label><br>
+                <label><input type="radio" name="q3" value="c"> حذف الملفات</label>
+            </fieldset>
+
+            <button type="button" id="submit-quiz">أرسل الإجابات</button>
+        </form>
+
+        <div id="quiz-result" aria-live="polite" style="margin-top:16px;"></div>
+    </main>
+
+    <script>
+    // بسيط: تقييم الإجابات محلياً
+    document.getElementById('submit-quiz').addEventListener('click', function(){
+        const answers = { q1: 'b', q2: 'c', q3: 'b' };
+        let score = 0;
+        for (const q in answers){
+            const val = document.querySelector('input[name="'+q+'"]:checked');
+            if (val && val.value === answers[q]) score++;
+        }
+        const result = document.getElementById('quiz-result');
+        result.textContent = 'درجاتك: ' + score + ' من 3';
+    });
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>
